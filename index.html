@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Honey Boyee — Video Editor and Motion Designer.">
+  <title>Honey Boyee — Video Editor &amp; Motion Designer</title>
+  <style>
+    :root { --page:#0c0c0c; --canvas:#151515; --line:#2a2a2a; --text:#efeeea; --muted:#777773; --quiet:#4f4f4c; --grid-gap:35px; }
+    * { box-sizing:border-box; }
+    html,body { min-width:320px; min-height:100%; margin:0; background:var(--page); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,sans-serif; font-size:12px; -webkit-font-smoothing:antialiased; }
+    button,a { color:inherit; font:inherit; } button { border:0; } a { text-decoration:none; }
+    .canvas { position:relative; width:80vw; min-height:80vh; margin:0; display:grid; grid-template-columns:132px minmax(0,1fr); background:var(--canvas); transform:scale(1.25); transform-origin:top left; }
+    .sidebar { position:absolute; z-index:2; top:0; left:calc(36.5vw - 351px); display:flex; flex-direction:column; justify-content:flex-start; width:132px; padding:calc(23vh + 82px) 0 46px; }
+    .identity,.foot { display:none; }
+    .nav { display:grid; gap:5px; }
+    .nav button { width:max-content; padding:0; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; letter-spacing:-.01em; transition:color .18s ease; }
+    .nav button:hover,.nav button.active { color:var(--text); }
+    .main { grid-column:2; display:flex; align-items:flex-start; min-width:0; padding:clamp(150px,23vh,270px) clamp(26px,7vw,112px) 48px 30px; }
+    .view { width:100%; animation:appear .25s ease both; }
+    .view[hidden] { display:none; }
+    @keyframes appear { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+    .work-wrap { width:min(100%,630px); margin:0 auto; }
+    .head { margin:0 0 var(--grid-gap); }
+    .head > div:first-child { display:none; }
+    .tabs { display:flex; align-items:baseline; gap:30px; width:max-content; margin:0 auto; transform:translateY(calc(-1 * var(--grid-gap) + 20px)); }
+    .tabs button { padding:0; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; text-align:left; transition:color .18s ease; }
+    .tabs button:hover,.tabs button.active { color:var(--text); }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 18px; }
+    .project { min-width:0; animation:appear .25s ease both; }
+    .project button { display:block; width:100%; padding:0; background:none; cursor:pointer; text-align:left; }
+    .media { position:relative; aspect-ratio:16/10; overflow:hidden; background:#242424; }
+    .media:after { position:absolute; inset:0; background:transparent; content:""; pointer-events:none; transition:background .2s ease; }
+    .media img { display:block; width:100%; height:100%; object-fit:cover; filter:none; opacity:1; transition:transform .3s ease; }
+    .media iframe { display:block; width:100%; height:100%; border:0; filter:none; opacity:1; pointer-events:none; transition:transform .3s ease; }
+    .project button:hover img,.project button:focus-visible img,.project button:hover iframe,.project button:focus-visible iframe { transform:scale(1.025); filter:none; opacity:1; }
+    .project button:hover .media:after { background:rgba(0,0,0,0); }
+    .play { position:absolute; z-index:1; right:9px; bottom:8px; color:#f4f3ee; font-size:11px; opacity:0; transform:translateY(3px); transition:.2s ease; }
+    .project button:hover .play,.project button:focus-visible .play { opacity:.9; transform:none; }
+    .meta { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-top:6px; }
+    .title { overflow:hidden; font-size:10px; line-height:1.5; text-overflow:ellipsis; white-space:nowrap; }
+    .type,.year { display:none; }
+    .about-wrap { width:min(100%,530px); margin:0 auto; }
+    .about { display:block; min-height:0; padding:0; }
+    .portrait { width:96px; height:96px; margin:0 0 18px; overflow:hidden; border-radius:50%; background:#d9d9d9; }
+    .portrait img { display:block; width:100%; height:100%; object-fit:cover; filter:none; }
+    .copy { max-width:440px; padding:0; }.copy .eyebrow { display:none; }.copy h1 { margin:0 0 4px; font-size:14px; font-weight:400; letter-spacing:-.02em; }.aboutrole { margin:0 0 17px; color:var(--muted); font-size:10px; }
+    .intro { max-width:425px; margin:0; color:var(--text); font-size:11px; line-height:1.35; letter-spacing:-.01em; }
+    .text { max-width:425px; margin:11px 0 0; color:var(--text); font-size:11px; line-height:1.35; letter-spacing:-.01em; }
+    .socials { display:flex; flex-wrap:wrap; gap:6px 17px; margin:24px 0 0; padding:0; border:0; }
+    .socials a { color:var(--muted); font-size:10px; transition:color .18s ease; }.socials a:hover { color:var(--text); }
+    dialog { width:min(720px,calc(100vw - 32px)); max-width:none; padding:0; border:1px solid #373737; background:#151515; color:var(--text); box-shadow:0 20px 70px #0009; }
+    dialog::backdrop { background:rgba(0,0,0,.78); }.modal { animation:appear .18s ease both; }
+    .close { position:absolute; z-index:2; top:10px; right:10px; width:25px; height:25px; border:1px solid #aaa; border-radius:50%; background:#101010a8; color:var(--text); cursor:pointer; font-size:15px; }
+    .modalmedia { position:relative; display:grid; aspect-ratio:16/9; place-items:center; overflow:hidden; background:#202020; }.modalmedia iframe { width:100%; height:100%; border:0; filter:none; opacity:1; }.modalinfo { display:flex; justify-content:space-between; gap:20px; padding:16px 18px 18px; }.modalinfo h2 { margin:0 0 4px; font-size:13px; font-weight:400; }.modalinfo p,.note { margin:0; color:var(--muted); font-size:10px; }.note { max-width:230px; line-height:1.35; text-align:right; }
+    @media (max-width:700px) { .canvas { width:80vw; min-height:80vh; margin:0; grid-template-columns:1fr; }.sidebar { position:relative; top:auto; left:auto; width:auto; justify-content:flex-start; padding:24px 25px 0; }.nav { display:flex; gap:18px; }.main { grid-column:auto; display:block; padding:52px 25px; }.work-wrap,.about-wrap { max-width:none; }.grid { gap:22px 14px; }.tabs { gap:14px; }.about-wrap { padding-top:8px; } }
+    @media (max-width:430px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.modalinfo { display:block; }.note { margin-top:10px; text-align:left; } }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <aside class="sidebar"><p class="identity">HONEY BOYEE</p><nav class="nav" aria-label="Primary navigation"><button class="active" data-view="work">works</button><button data-view="about">about me</button></nav><span class="foot">© <span id="now"></span></span></aside>
+    <main class="main">
+      <section class="view" id="work"><div class="work-wrap"><header class="head"><div><p>Selected work</p><h1>Moving images, thoughtfully made.</h1></div><div class="tabs" role="tablist"><button class="active" data-category="motion">motions</button><button data-category="video-edit">video edit</button><button data-category="shorts">shorts</button></div></header><div class="grid" id="grid" aria-live="polite"></div></div></section>
+      <section class="view" id="about" hidden><div class="about-wrap"><div class="about"><div class="portrait"><img src="assets/final-pfp.jpg" alt="Honey Boyee profile portrait"></div><div class="copy"><p class="eyebrow">About me</p><h1>Honey Boyee</h1><p class="aboutrole">Video Editor &amp; Motion Designer</p><p class="intro">Hey, I’m Honey, aka Sunny. I love video editing and motion graphics. I honestly hate AI, but I also use it to make my workflow ;-;</p><p class="text">I’ve had the opportunity to work with some big brands across Asia, and now I’m looking to work with amazing people like you.</p><div class="socials"><a href="https://www.instagram.com/honey.visualss/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/honey_boyeee" target="_blank" rel="noopener">X</a><a href="mailto:mahamudul.editor@gmail.com">Gmail</a><a href="https://wa.me/8801706255323" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/honey.boyee.6969" target="_blank" rel="noopener">Facebook</a></div></div></div></div></section>
+    </main>
+  </div>
+  <dialog id="modal"><article class="modal"><button class="close" aria-label="Close project viewer">×</button><div class="modalmedia"><iframe id="modalvideo" title="Project video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="modalinfo"><div><h2 id="modaltitle"></h2><p id="modalmeta"></p></div><p class="note" id="modalnote"></p></div></article></dialog>
+  <script>
+    // Add future work here: category, title, year, type, and the original Vimeo or YouTube URL.
+    const projects = [
+      { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227952627?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227954147?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227954493?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227954881?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227955369?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227956756?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227957103?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227959913?share=copy&fl=sv&fe=ci' },
+      { title:'', year:'2026', category:'video-edit', type:'Video Edit', video:'https://vimeo.com/1227958006?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'video-edit', type:'Video Edit', video:'https://vimeo.com/1227958806?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'video-edit', type:'Video Edit', video:'https://www.youtube.com/watch?v=nyRQvrrzhxM&t' },
+      { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227960286?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227959522?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227960695?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227961210?share=copy&fl=sv&fe=ci' }
+    ];
+    let active = 'motion'; const grid = document.querySelector('#grid'), modal = document.querySelector('#modal'); const modalTitle = document.querySelector('#modaltitle'), modalMeta = document.querySelector('#modalmeta'), modalVideo = document.querySelector('#modalvideo'), modalNote = document.querySelector('#modalnote');
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+    function getVimeoId(videoUrl) { return (videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/)||[])[1] || ''; }
+    function getYoutubeId(videoUrl) { return (videoUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^?&/]+)/)||[])[1] || ''; }
+    function getEmbedUrl(videoUrl) { const vimeoId=getVimeoId(videoUrl); if(vimeoId) return `https://player.vimeo.com/video/${vimeoId}?autoplay=1&loop=1&title=0&byline=0&portrait=0&dnt=1`; const youtubeId=getYoutubeId(videoUrl); return youtubeId ? `https://www.youtube.com/embed/${youtubeId}?autoplay=1&loop=1&playlist=${youtubeId}&controls=1&playsinline=1&rel=0` : ''; }
+    function appendThumbnail(media, source, title) { if(!source || !media.isConnected) return; const image=document.createElement('img'); image.src=source; image.alt=`${title} video thumbnail`; image.loading='lazy'; media.prepend(image); }
+    function setProjectTitle(project, title, titleNode) { if(!title) return; project.title=title; if(titleNode?.isConnected) titleNode.textContent=title; }
+    async function loadThumbnail(media, project) { const youtubeId=getYoutubeId(project.video); const endpoint=youtubeId ? `https://www.youtube.com/oembed?url=${encodeURIComponent(project.video)}&format=json` : `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(project.video)}`; try { const response=await fetch(endpoint); if(!response.ok) throw new Error('Video metadata unavailable'); const data=await response.json(); setProjectTitle(project,data.title,media.titleNode); appendThumbnail(media,youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : data.thumbnail_url,project.title); } catch(error) { console.warn('Could not load video metadata.',error); } }
+    const thumbnailObserver='IntersectionObserver' in window ? new IntersectionObserver((entries,observer)=>entries.forEach(entry=>{if(entry.isIntersecting){loadThumbnail(entry.target,entry.target.project);observer.unobserve(entry.target);}}),{rootMargin:'160px 0px'}) : null;
+    function openProject(project) { modalTitle.textContent=project.title; modalMeta.textContent=`${project.type} · ${project.year}`; modalVideo.src=getEmbedUrl(project.video); modalNote.textContent=''; modal.showModal(); }
+    function closeModal() { modal.close(); modalVideo.src=''; }
+    function renderProjects() { const selected=projects.filter(project=>project.category===active); grid.replaceChildren(); selected.forEach((project,index)=>{ const item=document.createElement('article'); item.className='project'; item.style.animationDelay=`${index*45}ms`; item.innerHTML=`<button aria-label="Open video"><div class="media"><span class="play">↗</span></div><div class="meta"><div><div class="title">${escapeHtml(project.title)}</div><div class="type">${escapeHtml(project.type)}</div></div><span class="year">${escapeHtml(project.year)}</span></div></button>`; const media=item.querySelector('.media'); media.project=project; media.titleNode=item.querySelector('.title'); if(thumbnailObserver) thumbnailObserver.observe(media); else loadThumbnail(media,project); item.querySelector('button').addEventListener('click',()=>openProject(project)); grid.append(item); }); }
+    document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{active=button.dataset.category;document.querySelectorAll('.tabs button').forEach(tab=>tab.classList.toggle('active',tab===button));renderProjects();}));
+    document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{const isWork=button.dataset.view==='work';document.querySelector('#work').hidden=!isWork;document.querySelector('#about').hidden=isWork;document.querySelectorAll('.nav button').forEach(nav=>nav.classList.toggle('active',nav===button));}));
+    document.querySelector('.close').addEventListener('click',closeModal); modal.addEventListener('click',event=>{if(event.target===modal)closeModal();}); document.querySelector('#now').textContent=new Date().getFullYear(); renderProjects();
+  </script>
+</body>
+</html>
