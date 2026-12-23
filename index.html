@@ -6,7 +6,7 @@
   <meta name="description" content="Mahamudul Hasan Sunny (Honey Boyee), Video Editor & Motion Designer based in Dhaka, Bangladesh. 4 years of experience in motion graphics ads and video editing, available for remote work.">
   <title>Honey Boyee | Video Editor &amp; Motion Designer</title>
   <style>
-    :root { --page:#0c0c0c; --canvas:#151515; --line:#2a2a2a; --text:#efeeea; --muted:#8a8a86; --quiet:#5c5c58; --grid-gap:35px; }
+    :root { --page:#0a0a0a; --canvas:#0a0a0a; --line:#2a2a2a; --text:#efeeea; --muted:#8a8a86; --quiet:#5c5c58; --grid-gap:35px; }
     * { box-sizing:border-box; }
     html,body { min-width:320px; min-height:100%; margin:0; background:var(--page); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,sans-serif; font-size:12px; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
     button,a { color:inherit; font:inherit; } button { border:0; } a { text-decoration:none; }
@@ -22,12 +22,12 @@
     .view { width:100%; animation:appear .25s ease both; }
     .view[hidden] { display:none; }
     @keyframes appear { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
-    .work-wrap { width:min(100%,760px); margin:0 auto; }
-    .hero { margin:0 0 34px; }
+    .work-wrap { width:min(100%,860px); margin:0 auto; }
+    .hero { margin:0 0 44px; }
     .hero .eyebrow { margin:0 0 10px; color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
     .hero h1 { margin:0 0 6px; font-size:clamp(24px,4vw,36px); font-weight:500; letter-spacing:-.03em; line-height:1.1; }
     .hero .role { margin:0 0 12px; font-size:14px; color:var(--text); }
-    .hero .line { margin:0; max-width:620px; color:var(--muted); font-size:12px; line-height:1.6; }
+    .hero .line { margin:0; max-width:640px; color:var(--muted); font-size:13px; line-height:1.7; }
     .hero .available { display:inline-flex; align-items:center; gap:6px; margin-top:14px; color:var(--muted); font-size:11px; }
     .hero .available:before { width:7px; height:7px; border-radius:50%; background:#4caf7d; content:""; }
     .site-foot { margin:44px 0 0; padding:24px 0 0; border-top:1px solid var(--line); }
@@ -39,13 +39,13 @@
     .contact a:hover { color:var(--text); }
     .contact a.primary { color:var(--text); border-bottom:1px solid var(--quiet); padding-bottom:2px; }
     /* TODO(Sunny): add a CV download link here once a CV PDF file is added to the repo (e.g. assets/Mahamudul_Hasan_Sunny_CV.pdf). No link is shown until the file exists, to avoid a dead link. */
-    .head { margin:0 0 24px; }
+    .head { margin:0 0 30px; }
     .head .selected { margin:0 0 14px; color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
     .tabs { display:flex; flex-wrap:wrap; align-items:baseline; gap:14px 30px; }
     .tabs button { padding:0 0 4px; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; text-align:left; border-bottom:1px solid transparent; transition:color .18s ease,border-color .18s ease; }
     .tabs button:hover,.tabs button.active { color:var(--text); }
     .tabs button.active { border-bottom-color:var(--text); }
-    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 18px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:38px 24px; }
     .grid.shorts { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .project { min-width:0; animation:appear .25s ease both; }
     .project button { display:block; width:100%; padding:0; background:none; cursor:pointer; text-align:left; }
@@ -58,10 +58,10 @@
     .project button:hover .media:after { background:rgba(0,0,0,0); }
     .play { position:absolute; z-index:1; right:9px; bottom:8px; color:#f4f3ee; font-size:11px; opacity:0; transform:translateY(3px); transition:.2s ease; }
     .project button:hover .play,.project button:focus-visible .play { opacity:.9; transform:none; }
-    .meta { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-top:7px; }
-    .title { overflow:hidden; font-size:10px; line-height:1.5; text-overflow:ellipsis; white-space:nowrap; }
-    .type { margin-top:2px; color:var(--muted); font-size:10px; line-height:1.4; }
-    .year { flex:none; color:var(--quiet); font-size:10px; }
+    .meta { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding-top:12px; }
+    .title { overflow:hidden; font-size:13px; font-weight:500; line-height:1.45; text-overflow:ellipsis; white-space:nowrap; }
+    .type { margin-top:3px; color:var(--muted); font-size:11px; line-height:1.4; }
+    .year { flex:none; color:var(--quiet); font-size:11px; }
     .about-wrap { width:min(100%,560px); margin:0 auto; padding-top:8px; }
     .about { display:block; min-height:0; padding:0; }
     .portrait { width:96px; height:96px; margin:0 0 18px; overflow:hidden; border-radius:50%; background:#d9d9d9; }
@@ -75,7 +75,7 @@
     .socials { display:flex; flex-wrap:wrap; gap:6px 17px; margin:24px 0 0; padding:18px 0 0; border-top:1px solid var(--line); }
     .socials a { color:var(--muted); font-size:11px; transition:color .18s ease; }
     .socials a:hover { color:var(--text); }
-    dialog { width:min(720px,calc(100vw - 32px)); max-width:none; padding:0; border:1px solid #373737; background:#151515; color:var(--text); box-shadow:0 20px 70px #0009; }
+    dialog { width:min(720px,calc(100vw - 32px)); max-width:none; padding:0; border:1px solid #373737; background:#0a0a0a; color:var(--text); box-shadow:0 20px 70px #0009; }
     dialog::backdrop { background:rgba(0,0,0,.78); }
     .modal { animation:appear .18s ease both; }
     .close { position:absolute; z-index:3; top:10px; right:10px; width:25px; height:25px; border:1px solid #aaa; border-radius:50%; background:#101010a8; color:var(--text); cursor:pointer; font-size:15px; }
