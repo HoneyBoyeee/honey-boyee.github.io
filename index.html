@@ -3,33 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Honey Boyee — Video Editor and Motion Designer.">
-  <title>Honey Boyee — Video Editor &amp; Motion Designer</title>
+  <meta name="description" content="Mahamudul Hasan Sunny (Honey Boyee), Video Editor & Motion Designer based in Dhaka, Bangladesh. 4 years of experience in motion graphics ads and video editing, available for remote work.">
+  <title>Honey Boyee | Video Editor &amp; Motion Designer</title>
   <style>
-    :root { --page:#0c0c0c; --canvas:#151515; --line:#2a2a2a; --text:#efeeea; --muted:#777773; --quiet:#4f4f4c; --grid-gap:35px; }
+    :root { --page:#0c0c0c; --canvas:#151515; --line:#2a2a2a; --text:#efeeea; --muted:#8a8a86; --quiet:#5c5c58; --grid-gap:35px; }
     * { box-sizing:border-box; }
-    html,body { min-width:320px; min-height:100%; margin:0; background:var(--page); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,sans-serif; font-size:12px; -webkit-font-smoothing:antialiased; }
+    html,body { min-width:320px; min-height:100%; margin:0; background:var(--page); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,sans-serif; font-size:12px; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
     button,a { color:inherit; font:inherit; } button { border:0; } a { text-decoration:none; }
-    .canvas { position:relative; width:80vw; min-height:80vh; margin:0; display:grid; grid-template-columns:132px minmax(0,1fr); background:var(--canvas); transform:scale(1.25); transform-origin:top left; }
-    .sidebar { position:absolute; z-index:2; top:0; left:calc(36.5vw - 351px); display:flex; flex-direction:column; justify-content:flex-start; width:132px; padding:calc(23vh + 82px) 0 46px; }
-    .identity,.foot { display:none; }
-    .nav { display:grid; gap:5px; }
+    .canvas { width:100%; max-width:1280px; min-height:100vh; margin:0 auto; display:grid; grid-template-columns:180px minmax(0,1fr); background:var(--canvas); }
+    .sidebar { position:sticky; top:0; align-self:start; height:100vh; display:flex; flex-direction:column; width:180px; padding:48px 0 40px 40px; }
+    .identity { margin:0 0 28px; font-size:11px; letter-spacing:.14em; color:var(--text); }
+    .identity small { display:block; margin-top:5px; font-size:10px; letter-spacing:0; color:var(--muted); }
+    .foot { margin-top:auto; color:var(--quiet); font-size:10px; }
+    .nav { display:grid; gap:7px; }
     .nav button { width:max-content; padding:0; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; letter-spacing:-.01em; transition:color .18s ease; }
     .nav button:hover,.nav button.active { color:var(--text); }
-    .main { grid-column:2; display:flex; align-items:flex-start; min-width:0; padding:clamp(150px,23vh,270px) clamp(26px,7vw,112px) 48px 30px; }
+    .main { min-width:0; padding:56px clamp(26px,6vw,84px) 64px 30px; }
     .view { width:100%; animation:appear .25s ease both; }
     .view[hidden] { display:none; }
     @keyframes appear { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
-    .work-wrap { width:min(100%,630px); margin:0 auto; }
-    .head { margin:0 0 var(--grid-gap); }
-    .head > div:first-child { display:none; }
-    .tabs { display:flex; align-items:baseline; gap:30px; width:max-content; margin:0 auto; transform:translateY(calc(-1 * var(--grid-gap) + 20px)); }
-    .tabs button { padding:0; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; text-align:left; transition:color .18s ease; }
+    .work-wrap { width:min(100%,760px); margin:0 auto; }
+    .hero { margin:0 0 34px; }
+    .hero .eyebrow { margin:0 0 10px; color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+    .hero h1 { margin:0 0 6px; font-size:clamp(24px,4vw,36px); font-weight:500; letter-spacing:-.03em; line-height:1.1; }
+    .hero .role { margin:0 0 12px; font-size:14px; color:var(--text); }
+    .hero .line { margin:0; max-width:620px; color:var(--muted); font-size:12px; line-height:1.6; }
+    .hero .available { display:inline-flex; align-items:center; gap:6px; margin-top:14px; color:var(--muted); font-size:11px; }
+    .hero .available:before { width:7px; height:7px; border-radius:50%; background:#4caf7d; content:""; }
+    .site-foot { margin:44px 0 0; padding:24px 0 0; border-top:1px solid var(--line); }
+    .brands { margin:0; color:var(--muted); font-size:11px; line-height:1.7; }
+    .brands strong { display:block; margin:0 0 2px; color:var(--quiet); font-size:10px; font-weight:400; letter-spacing:.14em; text-transform:uppercase; }
+    .brands span { color:var(--text); }
+    .contact { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0; }
+    .contact a { color:var(--muted); font-size:11px; transition:color .18s ease; }
+    .contact a:hover { color:var(--text); }
+    .contact a.primary { color:var(--text); border-bottom:1px solid var(--quiet); padding-bottom:2px; }
+    /* TODO(Sunny): add a CV download link here once a CV PDF file is added to the repo (e.g. assets/Mahamudul_Hasan_Sunny_CV.pdf). No link is shown until the file exists, to avoid a dead link. */
+    .head { margin:0 0 24px; }
+    .head .selected { margin:0 0 14px; color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+    .tabs { display:flex; flex-wrap:wrap; align-items:baseline; gap:14px 30px; }
+    .tabs button { padding:0 0 4px; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; text-align:left; border-bottom:1px solid transparent; transition:color .18s ease,border-color .18s ease; }
     .tabs button:hover,.tabs button.active { color:var(--text); }
-    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 18px; }
+    .tabs button.active { border-bottom-color:var(--text); }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 18px; }
+    .grid.shorts { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .project { min-width:0; animation:appear .25s ease both; }
     .project button { display:block; width:100%; padding:0; background:none; cursor:pointer; text-align:left; }
     .media { position:relative; aspect-ratio:16/10; overflow:hidden; background:#242424; }
+    .grid.shorts .media { aspect-ratio:9/16; }
     .media:after { position:absolute; inset:0; background:transparent; content:""; pointer-events:none; transition:background .2s ease; }
     .media img { display:block; width:100%; height:100%; object-fit:cover; filter:none; opacity:1; transition:transform .3s ease; }
     .media iframe { display:block; width:100%; height:100%; border:0; filter:none; opacity:1; pointer-events:none; transition:transform .3s ease; }
@@ -37,43 +58,115 @@
     .project button:hover .media:after { background:rgba(0,0,0,0); }
     .play { position:absolute; z-index:1; right:9px; bottom:8px; color:#f4f3ee; font-size:11px; opacity:0; transform:translateY(3px); transition:.2s ease; }
     .project button:hover .play,.project button:focus-visible .play { opacity:.9; transform:none; }
-    .meta { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-top:6px; }
+    .meta { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding-top:7px; }
     .title { overflow:hidden; font-size:10px; line-height:1.5; text-overflow:ellipsis; white-space:nowrap; }
-    .type,.year { display:none; }
-    .about-wrap { width:min(100%,530px); margin:0 auto; }
+    .type { margin-top:2px; color:var(--muted); font-size:10px; line-height:1.4; }
+    .year { flex:none; color:var(--quiet); font-size:10px; }
+    .about-wrap { width:min(100%,560px); margin:0 auto; padding-top:8px; }
     .about { display:block; min-height:0; padding:0; }
     .portrait { width:96px; height:96px; margin:0 0 18px; overflow:hidden; border-radius:50%; background:#d9d9d9; }
     .portrait img { display:block; width:100%; height:100%; object-fit:cover; filter:none; }
-    .copy { max-width:440px; padding:0; }.copy .eyebrow { display:none; }.copy h1 { margin:0 0 4px; font-size:14px; font-weight:400; letter-spacing:-.02em; }.aboutrole { margin:0 0 17px; color:var(--muted); font-size:10px; }
-    .intro { max-width:425px; margin:0; color:var(--text); font-size:11px; line-height:1.35; letter-spacing:-.01em; }
-    .text { max-width:425px; margin:11px 0 0; color:var(--text); font-size:11px; line-height:1.35; letter-spacing:-.01em; }
-    .socials { display:flex; flex-wrap:wrap; gap:6px 17px; margin:24px 0 0; padding:0; border:0; }
-    .socials a { color:var(--muted); font-size:10px; transition:color .18s ease; }.socials a:hover { color:var(--text); }
+    .copy { max-width:480px; padding:0; }
+    .copy .eyebrow { margin:0 0 8px; color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+    .copy h1 { margin:0 0 4px; font-size:20px; font-weight:500; letter-spacing:-.02em; }
+    .aboutrole { margin:0 0 17px; color:var(--muted); font-size:11px; }
+    .intro { max-width:460px; margin:0; color:var(--text); font-size:12px; line-height:1.6; letter-spacing:-.01em; }
+    .text { max-width:460px; margin:11px 0 0; color:var(--text); font-size:12px; line-height:1.6; letter-spacing:-.01em; }
+    .socials { display:flex; flex-wrap:wrap; gap:6px 17px; margin:24px 0 0; padding:18px 0 0; border-top:1px solid var(--line); }
+    .socials a { color:var(--muted); font-size:11px; transition:color .18s ease; }
+    .socials a:hover { color:var(--text); }
     dialog { width:min(720px,calc(100vw - 32px)); max-width:none; padding:0; border:1px solid #373737; background:#151515; color:var(--text); box-shadow:0 20px 70px #0009; }
-    dialog::backdrop { background:rgba(0,0,0,.78); }.modal { animation:appear .18s ease both; }
-    .close { position:absolute; z-index:2; top:10px; right:10px; width:25px; height:25px; border:1px solid #aaa; border-radius:50%; background:#101010a8; color:var(--text); cursor:pointer; font-size:15px; }
-    .modalmedia { position:relative; display:grid; aspect-ratio:16/9; place-items:center; overflow:hidden; background:#202020; }.modalmedia iframe { width:100%; height:100%; border:0; filter:none; opacity:1; }.modalinfo { display:flex; justify-content:space-between; gap:20px; padding:16px 18px 18px; }.modalinfo h2 { margin:0 0 4px; font-size:13px; font-weight:400; }.modalinfo p,.note { margin:0; color:var(--muted); font-size:10px; }.note { max-width:230px; line-height:1.35; text-align:right; }
-    @media (max-width:700px) { .canvas { width:80vw; min-height:80vh; margin:0; grid-template-columns:1fr; }.sidebar { position:relative; top:auto; left:auto; width:auto; justify-content:flex-start; padding:24px 25px 0; }.nav { display:flex; gap:18px; }.main { grid-column:auto; display:block; padding:52px 25px; }.work-wrap,.about-wrap { max-width:none; }.grid { gap:22px 14px; }.tabs { gap:14px; }.about-wrap { padding-top:8px; } }
-    @media (max-width:430px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.modalinfo { display:block; }.note { margin-top:10px; text-align:left; } }
+    dialog::backdrop { background:rgba(0,0,0,.78); }
+    .modal { animation:appear .18s ease both; }
+    .close { position:absolute; z-index:3; top:10px; right:10px; width:25px; height:25px; border:1px solid #aaa; border-radius:50%; background:#101010a8; color:var(--text); cursor:pointer; font-size:15px; }
+    .modalmedia { position:relative; display:grid; aspect-ratio:16/9; place-items:center; overflow:hidden; background:#202020; }
+    .modalmedia.shorts { aspect-ratio:9/16; width:min(100%,calc((100vh - 190px) * 9 / 16)); margin:0 auto; }
+    .modalmedia iframe { position:relative; z-index:1; width:100%; height:100%; border:0; filter:none; opacity:1; }
+    .loader { position:absolute; z-index:0; display:grid; place-items:center; gap:10px; color:var(--muted); font-size:11px; }
+    .loader .spinner { width:22px; height:22px; border:2px solid #3a3a3a; border-top-color:var(--text); border-radius:50%; animation:spin .8s linear infinite; }
+    .loader[hidden] { display:none; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .modalinfo { display:flex; justify-content:space-between; gap:20px; padding:16px 18px 18px; }
+    .modalinfo h2 { margin:0 0 4px; font-size:13px; font-weight:400; }
+    .modalinfo p,.note { margin:0; color:var(--muted); font-size:10px; }
+    .note { max-width:260px; line-height:1.5; text-align:right; }
+    .note:empty { display:none; }
+    @media (max-width:700px) {
+      .canvas { grid-template-columns:1fr; }
+      .sidebar { position:relative; top:auto; width:auto; height:auto; flex-direction:row; align-items:center; justify-content:space-between; padding:22px 25px 0; }
+      .identity { margin:0; }
+      .identity small { display:none; }
+      .foot { display:none; }
+      .nav { display:flex; gap:18px; }
+      .main { padding:36px 25px 52px; }
+      .work-wrap,.about-wrap { max-width:none; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; }
+      .grid.shorts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .tabs { gap:10px 18px; }
+    }
+    @media (max-width:430px) { .modalinfo { display:block; } .note { margin-top:10px; text-align:left; } }
   </style>
 </head>
 <body>
   <div class="canvas">
-    <aside class="sidebar"><p class="identity">HONEY BOYEE</p><nav class="nav" aria-label="Primary navigation"><button class="active" data-view="work">works</button><button data-view="about">about me</button></nav><span class="foot">© <span id="now"></span></span></aside>
+    <aside class="sidebar">
+      <p class="identity">HONEY BOYEE<small>Mahamudul Hasan Sunny</small></p>
+      <nav class="nav" aria-label="Primary navigation"><button class="active" data-view="work">works</button><button data-view="about">about me</button></nav>
+      <span class="foot">© <span id="now"></span> Honey Boyee</span>
+    </aside>
     <main class="main">
-      <section class="view" id="work"><div class="work-wrap"><header class="head"><div><p>Selected work</p><h1>Moving images, thoughtfully made.</h1></div><div class="tabs" role="tablist"><button class="active" data-category="motion">motions</button><button data-category="video-edit">video edit</button><button data-category="shorts">shorts</button></div></header><div class="grid" id="grid" aria-live="polite"></div></div></section>
-      <section class="view" id="about" hidden><div class="about-wrap"><div class="about"><div class="portrait"><img src="assets/final-pfp.jpg" alt="Honey Boyee profile portrait"></div><div class="copy"><p class="eyebrow">About me</p><h1>Honey Boyee</h1><p class="aboutrole">Video Editor &amp; Motion Designer</p><p class="intro">Hey, I’m Honey, aka Sunny. I love video editing and motion graphics. I honestly hate AI, but I also use it to make my workflow ;-;</p><p class="text">I’ve had the opportunity to work with some big brands across Asia, and now I’m looking to work with amazing people like you.</p><div class="socials"><a href="https://www.instagram.com/honey.visualss/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/honey_boyeee" target="_blank" rel="noopener">X</a><a href="mailto:mahamudul.editor@gmail.com">Gmail</a><a href="https://wa.me/8801706255323" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/honey.boyee.6969" target="_blank" rel="noopener">Facebook</a></div></div></div></div></section>
+      <section class="view" id="work">
+        <div class="work-wrap">
+          <header class="hero">
+            <p class="eyebrow">Honey Boyee</p>
+            <h1>Mahamudul Hasan Sunny</h1>
+            <p class="role">Video Editor &amp; Motion Designer</p>
+            <p class="line">4 years of experience making motion graphics ads and editing video for local and international clients, including Dettol, TikTok Bangladesh, Realme, Walton, NRB Bank, Aarong, and many more.</p>
+            <span class="available">Available for work</span>
+          </header>
+          <div class="head">
+            <p class="selected">Selected work</p>
+            <div class="tabs" role="tablist"><button class="active" data-category="motion">motions</button><button data-category="video-edit">video edit</button><button data-category="shorts">shorts</button></div>
+          </div>
+          <div class="grid" id="grid" aria-live="polite"></div>
+          <footer class="site-foot">
+            <div class="contact">
+              <a class="primary" href="mailto:mahamudul.editor@gmail.com">mahamudul.editor@gmail.com</a>
+              <a href="https://wa.me/8801706255323" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="https://www.instagram.com/honey.visualss/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://x.com/honey_boyeee" target="_blank" rel="noopener">X</a>
+              <a href="https://www.facebook.com/honey.boyee.6969" target="_blank" rel="noopener">Facebook</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+      <section class="view" id="about" hidden>
+        <div class="about-wrap"><div class="about">
+          <div class="portrait"><img src="assets/final-pfp.jpg" alt="Honey Boyee profile portrait"></div>
+          <div class="copy">
+            <p class="eyebrow">About me</p>
+            <h1>Honey Boyee</h1>
+            <p class="aboutrole">Video Editor &amp; Motion Designer · Dhaka, Bangladesh</p>
+            <p class="intro">Hey, I’m Sunny, also known as Honey Boyee. I’m a video editor and motion designer with 4 years of experience making motion graphics ads, short-form content, and clean, engaging edits.</p>
+            <p class="text">I’ve worked with brands including Dettol, TikTok Bangladesh, Realme, Walton, NRB Bank, Aarong, and many more. I use AI tools where they genuinely speed up my workflow. The creative decisions stay human.</p>
+            <p class="text">I’m currently open to remote opportunities. If you’re building something and need visuals that actually hold attention, let’s talk.</p>
+            <div class="socials"><a href="mailto:mahamudul.editor@gmail.com">mahamudul.editor@gmail.com</a><a href="https://wa.me/8801706255323" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/honey.visualss/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/honey_boyeee" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/honey.boyee.6969" target="_blank" rel="noopener">Facebook</a></div>
+          </div>
+        </div></div>
+      </section>
     </main>
   </div>
-  <dialog id="modal"><article class="modal"><button class="close" aria-label="Close project viewer">×</button><div class="modalmedia"><iframe id="modalvideo" title="Project video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="modalinfo"><div><h2 id="modaltitle"></h2><p id="modalmeta"></p></div><p class="note" id="modalnote"></p></div></article></dialog>
+  <dialog id="modal"><article class="modal"><button class="close" aria-label="Close project viewer">×</button><div class="modalmedia" id="modalmedia"><div class="loader" id="modalloader"><span class="spinner" aria-hidden="true"></span><span>Loading video…</span></div><iframe id="modalvideo" title="Project video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><div class="modalinfo"><div><h2 id="modaltitle"></h2><p id="modalmeta"></p></div><p class="note" id="modalnote"></p></div></article></dialog>
   <script>
-    // Add future work here: category, title, year, type, and the original Vimeo or YouTube URL.
+    // Add future work here: category, title, year, type, an optional note (one-line description:
+    // what it was, your role, tools used), and the original Vimeo or YouTube URL.
+    // Titles left empty are filled in automatically from the video host at runtime.
     const projects = [
-      { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227952627?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227954147?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227954493?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227954881?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227955369?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227956756?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227957103?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', video:'https://vimeo.com/1227959913?share=copy&fl=sv&fe=ci' },
-      { title:'', year:'2026', category:'video-edit', type:'Video Edit', video:'https://vimeo.com/1227958006?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'video-edit', type:'Video Edit', video:'https://vimeo.com/1227958806?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'video-edit', type:'Video Edit', video:'https://www.youtube.com/watch?v=nyRQvrrzhxM&t' },
-      { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227960286?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227959522?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227960695?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', video:'https://vimeo.com/1227961210?share=copy&fl=sv&fe=ci' }
+      { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227952627?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227954147?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227954493?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227954881?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227955369?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227956756?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227957103?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'motion', type:'Motion', note:'', video:'https://vimeo.com/1227959913?share=copy&fl=sv&fe=ci' },
+      { title:'', year:'2026', category:'video-edit', type:'Video Edit', note:'', video:'https://vimeo.com/1227958006?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'video-edit', type:'Video Edit', note:'', video:'https://vimeo.com/1227958806?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'video-edit', type:'Video Edit', note:'', video:'https://www.youtube.com/watch?v=nyRQvrrzhxM&t' },
+      { title:'', year:'2026', category:'shorts', type:'Short', note:'', video:'https://vimeo.com/1227960286?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', note:'', video:'https://vimeo.com/1227959522?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', note:'', video:'https://vimeo.com/1227960695?share=copy&fl=sv&fe=ci' }, { title:'', year:'2026', category:'shorts', type:'Short', note:'', video:'https://vimeo.com/1227961210?share=copy&fl=sv&fe=ci' }
     ];
-    let active = 'motion'; const grid = document.querySelector('#grid'), modal = document.querySelector('#modal'); const modalTitle = document.querySelector('#modaltitle'), modalMeta = document.querySelector('#modalmeta'), modalVideo = document.querySelector('#modalvideo'), modalNote = document.querySelector('#modalnote');
+    let active = 'motion'; const grid = document.querySelector('#grid'), modal = document.querySelector('#modal'); const modalTitle = document.querySelector('#modaltitle'), modalMeta = document.querySelector('#modalmeta'), modalVideo = document.querySelector('#modalvideo'), modalNote = document.querySelector('#modalnote'), modalMedia = document.querySelector('#modalmedia'), modalLoader = document.querySelector('#modalloader');
     const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
     function getVimeoId(videoUrl) { return (videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/)||[])[1] || ''; }
     function getYoutubeId(videoUrl) { return (videoUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^?&/]+)/)||[])[1] || ''; }
@@ -82,12 +175,13 @@
     function setProjectTitle(project, title, titleNode) { if(!title) return; project.title=title; if(titleNode?.isConnected) titleNode.textContent=title; }
     async function loadThumbnail(media, project) { const youtubeId=getYoutubeId(project.video); const endpoint=youtubeId ? `https://www.youtube.com/oembed?url=${encodeURIComponent(project.video)}&format=json` : `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(project.video)}`; try { const response=await fetch(endpoint); if(!response.ok) throw new Error('Video metadata unavailable'); const data=await response.json(); setProjectTitle(project,data.title,media.titleNode); appendThumbnail(media,youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : data.thumbnail_url,project.title); } catch(error) { console.warn('Could not load video metadata.',error); } }
     const thumbnailObserver='IntersectionObserver' in window ? new IntersectionObserver((entries,observer)=>entries.forEach(entry=>{if(entry.isIntersecting){loadThumbnail(entry.target,entry.target.project);observer.unobserve(entry.target);}}),{rootMargin:'160px 0px'}) : null;
-    function openProject(project) { modalTitle.textContent=project.title; modalMeta.textContent=`${project.type} · ${project.year}`; modalVideo.src=getEmbedUrl(project.video); modalNote.textContent=''; modal.showModal(); }
-    function closeModal() { modal.close(); modalVideo.src=''; }
-    function renderProjects() { const selected=projects.filter(project=>project.category===active); grid.replaceChildren(); selected.forEach((project,index)=>{ const item=document.createElement('article'); item.className='project'; item.style.animationDelay=`${index*45}ms`; item.innerHTML=`<button aria-label="Open video"><div class="media"><span class="play">↗</span></div><div class="meta"><div><div class="title">${escapeHtml(project.title)}</div><div class="type">${escapeHtml(project.type)}</div></div><span class="year">${escapeHtml(project.year)}</span></div></button>`; const media=item.querySelector('.media'); media.project=project; media.titleNode=item.querySelector('.title'); if(thumbnailObserver) thumbnailObserver.observe(media); else loadThumbnail(media,project); item.querySelector('button').addEventListener('click',()=>openProject(project)); grid.append(item); }); }
+    function openProject(project) { modalTitle.textContent=project.title; modalMeta.textContent=`${project.type} · ${project.year}`; modalNote.textContent=project.note || ''; modalMedia.classList.toggle('shorts', project.category==='shorts'); modalLoader.hidden=false; modalVideo.src=getEmbedUrl(project.video); modal.showModal(); }
+    function closeModal() { modal.close(); modalVideo.src=''; modalLoader.hidden=true; }
+    modalVideo.addEventListener('load',()=>{ if(modalVideo.src) modalLoader.hidden=true; });
+    function renderProjects() { const selected=projects.filter(project=>project.category===active); grid.classList.toggle('shorts', active==='shorts'); grid.replaceChildren(); selected.forEach((project,index)=>{ const item=document.createElement('article'); item.className='project'; item.style.animationDelay=`${index*45}ms`; item.innerHTML=`<button aria-label="Open video"><div class="media"><span class="play">↗</span></div><div class="meta"><div><div class="title">${escapeHtml(project.title)}</div><div class="type">${escapeHtml(project.type)}</div></div><span class="year">${escapeHtml(project.year)}</span></div></button>`; const media=item.querySelector('.media'); media.project=project; media.titleNode=item.querySelector('.title'); if(thumbnailObserver) thumbnailObserver.observe(media); else loadThumbnail(media,project); item.querySelector('button').addEventListener('click',()=>openProject(project)); grid.append(item); }); }
     document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{active=button.dataset.category;document.querySelectorAll('.tabs button').forEach(tab=>tab.classList.toggle('active',tab===button));renderProjects();}));
     document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{const isWork=button.dataset.view==='work';document.querySelector('#work').hidden=!isWork;document.querySelector('#about').hidden=isWork;document.querySelectorAll('.nav button').forEach(nav=>nav.classList.toggle('active',nav===button));}));
-    document.querySelector('.close').addEventListener('click',closeModal); modal.addEventListener('click',event=>{if(event.target===modal)closeModal();}); document.querySelector('#now').textContent=new Date().getFullYear(); renderProjects();
+    document.querySelector('.close').addEventListener('click',closeModal); modal.addEventListener('click',event=>{if(event.target===modal)closeModal();}); modal.addEventListener('close',()=>{modalVideo.src='';modalLoader.hidden=true;}); document.querySelector('#now').textContent=new Date().getFullYear(); renderProjects();
   </script>
 </body>
 </html>
